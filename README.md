@@ -63,4 +63,22 @@ La arquitectura permite incorporar nuevos logotipos sin modificar la lógica pri
 
 ## 4. Arquitectura y mantenimiento
 
-La configuración de las emisoras y sus respectivos recursos gráficos se encuentra separada de la lógica principal de
+La configuración de las emisoras y sus respectivos recursos gráficos se encuentra separada de la lógica principal de la aplicación.
+
+La incorporación de nuevas estaciones requiere actualizar el registro de emisoras (`RADIOS`) y la configuración de marcas (`BRANDS`) en el módulo `config/radios.py`.
+
+Los recursos gráficos se organizan en el directorio `assets/logos/`, utilizando nombres de archivo definidos en la configuración.
+
+Esta estructura facilita el mantenimiento, la ampliación del catálogo de emisoras y la reutilización de componentes.
+
+## 5. Gestión de interrupciones de audio
+
+Se implementó un mecanismo de reconexión automática que permite intentar restablecer la transmisión cuando se presentan interrupciones de conectividad.
+
+Los intentos se realizan mediante intervalos progresivos de entre 5 y 30 segundos, hasta que se restablece la señal o el usuario detiene manualmente la reproducción.
+
+## 6. Estado y proyección del proyecto
+
+El proyecto contempla la ampliación progresiva del catálogo de emisoras, la incorporación de nuevos recursos gráficos y el fortalecimiento de la experiencia de reproducción en dispositivos Android.
+
+**RADIO MAMÁ CO representa una implementación de desarrollo de aplicaciones móviles con Python, integración multimedia, consumo de transmisiones de audio en línea y adaptación de servicios de reproducción a las características del sistema operativo Android.**
