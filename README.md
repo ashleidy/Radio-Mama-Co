@@ -4,29 +4,8 @@
 Reproductor de radio colombiana hecho con **Python + Flet 1.0.3** (audio con `flet-video`/libmpv).
 Se conecta directo a la URL del stream, sin WebView ni anuncios propios.
 
-## Ejecutar en Windows
-```powershell
-cd radio_colombia
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-python main.py
-```
 
-## Generar el APK (Android)
-```powershell
-cd radio_colombia
-.venv\Scripts\activate
-.\scripts\build_apk.ps1
-```
-El script instala dependencias, hace el build, parcha el Android generado (notificación +
-servicio en primer plano) y vuelve a compilar. El APK queda en `build\apk\`.
-Si cambias solo código Python, basta `flet build apk --split-per-abi -v`
-(no repitas el parche mientras exista `build\flutter`).
 
-**Instalar:** desinstala antes la versión anterior (Flet cachea el entorno Python):
-`adb uninstall <paquete>` (búscalo con `adb shell pm list packages | findstr radiomamaco`)
-y luego `adb install -r build\apk\<archivo>.apk`.
 
 ## Audio con pantalla apagada (Android)
 - Al reproducir aparece una notificación con **Pausar / Detener**; es un servicio en primer plano
@@ -65,15 +44,4 @@ Faltan **Salsa y Charanga** y **Mi Vallenatísima** (mientras tanto muestran su 
    oficiales; revisa cada PNG y reemplaza a mano los que salgan mal.
 5. Para una emisora nueva: agrega su entrada en `RADIOS` y en `BRANDS` (`"logo": "logos/mi_emisora.png"`) en `config/radios.py`.
 
-## Emisoras
-Se editan en `config/radios.py`. Para reemplazar una URL: `config/stream_overrides.json`
-(`{"Olímpica Stereo/Bogotá": "https://nueva-url"}`). Diagnóstico: `python check_streams.py`.
 
-Secciones de la pantalla principal: **Radio colombiana** y **Ciencia, educación y tecnología**
-(se definen con `group` en `BRANDS`). Algunas URLs son `http://` (NASA Third Rock): si alguna no suena,
-revisa con `python check_streams.py`.
-
-## Anuncios
-Banner AdMob fijo abajo (solo Android). Ahora usa IDs de **prueba**. Lee `GUIA_ANUNCIOS.md`
-para crear tu cuenta, poner tus IDs y publicar. Para quitar los anuncios sin cambiar de carpeta:
-`ENABLED = False` en `config/ads.py`.
