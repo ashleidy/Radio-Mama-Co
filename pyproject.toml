@@ -1,0 +1,35 @@
+[project]
+name = "radio-mama-co"
+version = "0.3.0"
+description = "RADIO MAMÁ CO (con anuncios): streams directos de emisoras colombianas. Developed By Ashleidy Archbold"
+requires-python = ">=3.11"
+dependencies = [
+  "flet>=1.0",
+  "flet-video>=1.0",
+  "flet-android-notifications",
+  "flet-ads",
+]
+
+[tool.flet]
+product = "RADIO MAMÁ CO"
+company = "Ashleidy Archbold"
+copyright = "Developed By Ashleidy Archbold"
+org = "co.radiomamaco"
+
+[tool.flet.app]
+path = "."
+
+# Permisos de Android: notificación de reproducción + servicio en primer plano (audio con
+# la pantalla apagada o la app minimizada).
+[tool.flet.android.permission]
+"android.permission.INTERNET" = true
+"android.permission.ACCESS_NETWORK_STATE" = true
+"android.permission.POST_NOTIFICATIONS" = true
+"android.permission.FOREGROUND_SERVICE" = true
+"android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" = true
+"android.permission.WAKE_LOCK" = true
+
+# AdMob: App ID (obligatorio, si falta la app se cierra al abrir). Este es el ID de PRUEBA de Google;
+# cámbialo por el tuyo (formato ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY) antes de publicar.
+[tool.flet.android.meta_data]
+"com.google.android.gms.ads.APPLICATION_ID" = "ca-app-pub-3940256099942544~3347511713"
