@@ -1,47 +1,66 @@
-# 📻 RADIO MAMÁ CO — versión CON anuncios (AdMob)
-*Developed By Ashleidy Archbold*
+# RADIO MAMÁ CO
+### Aplicación móvil de radiodifusión colombiana
 
-Reproductor de radio colombiana hecho con **Python + Flet 1.0.3** (audio con `flet-video`/libmpv).
-Se conecta directo a la URL del stream, sin WebView ni anuncios propios.
+**Desarrolladora:** Ashleidy Archbold  
+**Tecnologías:** Python, Flet 1.0.3, Flet Video y libmpv  
+**Plataforma:** Android  
+**Monetización:** Google AdMob
 
+## 1. Descripción del proyecto
 
+RADIO MAMÁ CO es una aplicación móvil desarrollada en Python mediante el framework Flet, orientada a la reproducción y consulta de emisoras de radio colombianas. La aplicación permite acceder a diferentes señales de radiodifusión a través de sus respectivas transmisiones de audio en línea.
 
+El sistema establece conexiones directas con las URL de transmisión de las emisoras, utilizando libmpv como motor de reproducción multimedia, sin depender de WebView para la reproducción del contenido.
 
-## Audio con pantalla apagada (Android)
-- Al reproducir aparece una notificación con **Pausar / Detener**; es un servicio en primer plano
-  que evita que Android cierre la app al salir o apagar la pantalla.
-- Acepta el permiso de notificaciones la primera vez.
-- Ajustes del celular → Apps → RADIO MAMÁ CO → Batería → **Sin restricciones**
-  (en Samsung: "Nunca en suspensión"). Sin esto, algunos fabricantes duermen la app igual.
-- Si la señal se pierde, la app reintenta sin límite (cada 5-30 s) hasta que pulses Detener.
+## 2. Tecnologías utilizadas
 
-## Navegación
-Inicio → toca **Olímpica** o **RCN** → pantalla de ciudades con flecha **Volver**, botón
-"Volver al inicio" y mini reproductor. El botón/gesto Atrás de Android también vuelve.
+- **Python:** lenguaje principal de desarrollo.
+- **Flet 1.0.3:** framework para la construcción de la interfaz de usuario.
+- **Flet Video / libmpv:** componentes y motor de reproducción de audio.
+- **Google AdMob:** integración de publicidad para el modelo de monetización.
+- **Android:** plataforma de implementación de la aplicación.
+- **PNG:** formato utilizado para los recursos gráficos e identificadores visuales de las emisoras.
 
-## Cómo agregar los logos (íconos) de las emisoras
-Ya vienen incluidos los de Bésame, Olímpica, RCN, Caracol, Blu, Radio Ciencia 21 y Third Rock (PNG cuadrados de 512×512).
-Faltan **Salsa y Charanga** y **Mi Vallenatísima** (mientras tanto muestran su emoji).
+## 3. Funcionalidades principales
 
-1. Consigue el logo de la emisora (PNG cuadrado, ideal 512×512; si es alargado, centralo sobre un cuadrado blanco).
-2. Guárdalo en `assets/logos/` con **exactamente** este nombre:
+### 3.1. Reproducción de emisoras en línea
+- Conexión directa con las transmisiones de audio de las emisoras.
+- Organización de las emisoras por categorías y ciudades, según la estructura de navegación.
+- Interfaz de reproducción con controles de navegación y acceso al reproductor en miniatura.
+- Gestión de reconexiones automáticas cuando se interrumpe la señal de transmisión.
 
-| Emisora | Archivo |
-|---|---|
-| Bésame | `besame.png` |
-| Olímpica Stereo | `olimpica.png` |
-| RCN | `rcn.png` |
-| Caracol Radio | `caracol.png` |
-| Blu Radio | `blu.png` |
-| Salsa y Charanga | `salsa_y_charanga.png` |
-| Mi Vallenatísima | `mi_vallenatisima.png` |
-| Radio Ciencia 21 | `ciencia21.png` |
-| NASA Third Rock Radio | `nasa_third_rock.png` |
+### 3.2. Reproducción en segundo plano
+La aplicación incorpora mecanismos para mantener la reproducción de audio cuando el usuario sale de la aplicación o bloquea la pantalla del dispositivo.
 
-3. Reinicia la app (`python main.py`) o vuelve a compilar el APK. No hay que tocar código: si el archivo existe se usa,
-   si no, se muestra el emoji de la emisora. El logo se ve completo (sin recortar) sobre fondo blanco.
-4. Opcional, automático: `pip install pillow` y `python scripts\fetch_logos.py` intenta bajarlos de las páginas
-   oficiales; revisa cada PNG y reemplaza a mano los que salgan mal.
-5. Para una emisora nueva: agrega su entrada en `RADIOS` y en `BRANDS` (`"logo": "logos/mi_emisora.png"`) en `config/radios.py`.
+Entre sus características se encuentran:
+- Servicio de reproducción en primer plano en Android.
+- Notificación persistente con controles de pausa y detención.
+- Compatibilidad con los permisos de notificaciones de Android.
+- Configuración para mejorar la continuidad de reproducción en dispositivos con restricciones de batería.
 
+### 3.3. Navegación e interfaz
+La aplicación dispone de una estructura de navegación que permite:
+- Acceder a las emisoras desde la pantalla principal.
+- Consultar las opciones disponibles dentro de cada categoría.
+- Regresar a las pantallas anteriores mediante controles de navegación.
+- Mantener disponible un reproductor en miniatura durante la navegación.
+- Utilizar los mecanismos de navegación del sistema operativo Android.
 
+### 3.4. Identidad visual de las emisoras
+La interfaz utiliza recursos gráficos individuales para identificar las estaciones de radio. Los logotipos se almacenan localmente en formato PNG y se cargan dinámicamente según la configuración de cada emisora.
+
+Actualmente, se dispone de recursos gráficos para las siguientes estaciones:
+
+- Bésame.
+- Olímpica Stereo.
+- RCN Radio.
+- Caracol Radio.
+- Blu Radio.
+- Radio Ciencia 21.
+- NASA Third Rock Radio.
+
+La arquitectura permite incorporar nuevos logotipos sin modificar la lógica principal de reproducción.
+
+## 4. Arquitectura y mantenimiento
+
+La configuración de las emisoras y sus respectivos recursos gráficos se encuentra separada de la lógica principal de
